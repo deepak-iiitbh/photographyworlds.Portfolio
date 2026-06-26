@@ -1,0 +1,6 @@
+{
+  "name": "Alfaaz Photography Portfolio",
+  "description": "A luxury, editorial-style, premium wedding photography website and portfolio featuring dynamic story galleries, elegant typography, and cinematic visuals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
