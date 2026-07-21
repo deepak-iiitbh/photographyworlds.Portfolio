@@ -1,107 +1,126 @@
 import { GalleryStory, BlogPost, PhotographerProfile } from './types';
 
-import poojaVirendraCover from './pooja & virendra/IMG_3092.JPG.jpeg';
-import poojaVirendraGroom1 from './pooja & virendra/IMG_3093.JPG.jpeg';
-import poojaVirendraGroom2 from './pooja & virendra/IMG_3794.PNG';
-import poojaVirendraBride1 from './pooja & virendra/IMG_3795.PNG';
-import poojaVirendraBride2 from './pooja & virendra/IMG_3797.PNG';
-import poojaVirendraCouple2 from './pooja & virendra/IMG_3798.PNG';
-import poojaVirendraCouple3 from './pooja & virendra/IMG_3878.JPG.jpeg';
+/*
+ * ─────────────────────────────────────────────────────────────────
+ * IMAGE REFERENCES — Path-based (no static imports)
+ * 
+ * Instead of importing multi-MB images into the JS bundle,
+ * we reference them by their manifest key. The OptimizedImage
+ * component resolves these to optimized WebP/AVIF variants
+ * at runtime via the image-manifest.json.
+ * ─────────────────────────────────────────────────────────────────
+ */
 
-import manishaSushantCover from './manisha & Sushant Rishikesh Prewedding/IMG_8805.JPG.jpeg';
-import manishaSushant8626 from './manisha & Sushant Rishikesh Prewedding/IMG_8626.JPG.jpeg';
-import manishaSushant8627 from './manisha & Sushant Rishikesh Prewedding/IMG_8627.JPG.jpeg';
-import manishaSushant8801 from './manisha & Sushant Rishikesh Prewedding/IMG_8801.JPG.jpeg';
-import manishaSushant8802 from './manisha & Sushant Rishikesh Prewedding/IMG_8802.JPG.jpeg';
-import manishaSushant8803 from './manisha & Sushant Rishikesh Prewedding/IMG_8803.JPG.jpeg';
-import manishaSushant8990 from './manisha & Sushant Rishikesh Prewedding/IMG_8990.JPG.jpeg';
-import manishaSushant8991 from './manisha & Sushant Rishikesh Prewedding/IMG_8991.JPG.jpeg';
-import manishaSushant8992 from './manisha & Sushant Rishikesh Prewedding/IMG_8992.JPG.jpeg';
-import manishaSushant8993 from './manisha & Sushant Rishikesh Prewedding/IMG_8993.JPG.jpeg';
-import manishaSushant8994 from './manisha & Sushant Rishikesh Prewedding/IMG_8994.JPG.jpeg';
-import manishaSushant8996 from './manisha & Sushant Rishikesh Prewedding/IMG_8996.JPG.jpeg';
-import manishaSushant8997 from './manisha & Sushant Rishikesh Prewedding/IMG_8997.JPG.jpeg';
-import manishaSushant8998 from './manisha & Sushant Rishikesh Prewedding/IMG_8998.JPG.jpeg';
-import manishaSushant8999 from './manisha & Sushant Rishikesh Prewedding/IMG_8999.JPG.jpeg';
-import manishaSushant9001 from './manisha & Sushant Rishikesh Prewedding/IMG_9001.JPG.jpeg';
-import manishaSushant9007 from './manisha & Sushant Rishikesh Prewedding/IMG_9007.JPG.jpeg';
-import manishaSushant9010 from './manisha & Sushant Rishikesh Prewedding/IMG_9010.JPG.jpeg';
-import manishaSushant9013 from './manisha & Sushant Rishikesh Prewedding/IMG_9013.JPG.jpeg';
-import manishaSushant9045 from './manisha & Sushant Rishikesh Prewedding/IMG_9045.JPG.jpeg';
-import manishaSushant9046 from './manisha & Sushant Rishikesh Prewedding/IMG_9046.JPG.jpeg';
+// Pooja & Virendra
+const poojaVirendraCover = 'pooja & virendra/IMG_3092.JPG.jpeg';
+const poojaVirendraGroom1 = 'pooja & virendra/IMG_3093.JPG.jpeg';
+const poojaVirendraGroom2 = 'pooja & virendra/IMG_3794.PNG';
+const poojaVirendraBride1 = 'pooja & virendra/IMG_3795.PNG';
+const poojaVirendraBride2 = 'pooja & virendra/IMG_3797.PNG';
+const poojaVirendraCouple2 = 'pooja & virendra/IMG_3798.PNG';
+const poojaVirendraCouple3 = 'pooja & virendra/IMG_3878.JPG.jpeg';
 
-import prafulNamrataCover from './Praful & Namrata/IMG_7439.JPG.jpeg';
-import prafulNamrata7425 from './Praful & Namrata/IMG_7425.JPG.jpeg';
-import prafulNamrata7426 from './Praful & Namrata/IMG_7426.JPG.jpeg';
-import prafulNamrata7427 from './Praful & Namrata/IMG_7427.JPG.jpeg';
-import prafulNamrata7428 from './Praful & Namrata/IMG_7428.JPG.jpeg';
-import prafulNamrata7429 from './Praful & Namrata/IMG_7429.JPG.jpeg';
-import prafulNamrata7430 from './Praful & Namrata/IMG_7430.JPG.jpeg';
-import prafulNamrata7431 from './Praful & Namrata/IMG_7431.JPG.jpeg';
-import prafulNamrata7432 from './Praful & Namrata/IMG_7432.JPG.jpeg';
-import prafulNamrata7434 from './Praful & Namrata/IMG_7434.JPG.jpeg';
-import prafulNamrata7435 from './Praful & Namrata/IMG_7435.JPG.jpeg';
-import prafulNamrata7436 from './Praful & Namrata/IMG_7436.JPG.jpeg';
-import prafulNamrata7437 from './Praful & Namrata/IMG_7437.JPG.jpeg';
-import prafulNamrata7440 from './Praful & Namrata/IMG_7440.JPG.jpeg';
-import prafulNamrata7441 from './Praful & Namrata/IMG_7441.JPG.jpeg';
-import prafulNamrata7442 from './Praful & Namrata/IMG_7442.JPG.jpeg';
+// Manisha & Sushant Rishikesh Prewedding
+const manishaSushantCover = 'manisha & Sushant Rishikesh Prewedding/IMG_8805.JPG.jpeg';
+const manishaSushant8626 = 'manisha & Sushant Rishikesh Prewedding/IMG_8626.JPG.jpeg';
+const manishaSushant8627 = 'manisha & Sushant Rishikesh Prewedding/IMG_8627.JPG.jpeg';
+const manishaSushant8801 = 'manisha & Sushant Rishikesh Prewedding/IMG_8801.JPG.jpeg';
+const manishaSushant8802 = 'manisha & Sushant Rishikesh Prewedding/IMG_8802.JPG.jpeg';
+const manishaSushant8803 = 'manisha & Sushant Rishikesh Prewedding/IMG_8803.JPG.jpeg';
+const manishaSushant8990 = 'manisha & Sushant Rishikesh Prewedding/IMG_8990.JPG.jpeg';
+const manishaSushant8991 = 'manisha & Sushant Rishikesh Prewedding/IMG_8991.JPG.jpeg';
+const manishaSushant8992 = 'manisha & Sushant Rishikesh Prewedding/IMG_8992.JPG.jpeg';
+const manishaSushant8993 = 'manisha & Sushant Rishikesh Prewedding/IMG_8993.JPG.jpeg';
+const manishaSushant8994 = 'manisha & Sushant Rishikesh Prewedding/IMG_8994.JPG.jpeg';
+const manishaSushant8996 = 'manisha & Sushant Rishikesh Prewedding/IMG_8996.JPG.jpeg';
+const manishaSushant8997 = 'manisha & Sushant Rishikesh Prewedding/IMG_8997.JPG.jpeg';
+const manishaSushant8998 = 'manisha & Sushant Rishikesh Prewedding/IMG_8998.JPG.jpeg';
+const manishaSushant8999 = 'manisha & Sushant Rishikesh Prewedding/IMG_8999.JPG.jpeg';
+const manishaSushant9001 = 'manisha & Sushant Rishikesh Prewedding/IMG_9001.JPG.jpeg';
+const manishaSushant9007 = 'manisha & Sushant Rishikesh Prewedding/IMG_9007.JPG.jpeg';
+const manishaSushant9010 = 'manisha & Sushant Rishikesh Prewedding/IMG_9010.JPG.jpeg';
+const manishaSushant9013 = 'manisha & Sushant Rishikesh Prewedding/IMG_9013.JPG.jpeg';
+const manishaSushant9045 = 'manisha & Sushant Rishikesh Prewedding/IMG_9045.JPG.jpeg';
+const manishaSushant9046 = 'manisha & Sushant Rishikesh Prewedding/IMG_9046.JPG.jpeg';
 
-import ayanMuskan7076 from './Ayan & Muskan propasal/IMG_7076.JPG.jpeg';
-import ayanMuskan7077 from './Ayan & Muskan propasal/IMG_7077.JPG.jpeg';
-import ayanMuskan7078 from './Ayan & Muskan propasal/IMG_7078.JPG.jpeg';
-import ayanMuskan7079 from './Ayan & Muskan propasal/IMG_7079.JPG.jpeg';
-import ayanMuskan7080 from './Ayan & Muskan propasal/IMG_7080.JPG.jpeg';
-import ayanMuskan7081 from './Ayan & Muskan propasal/IMG_7081.JPG.jpeg';
-import ayanMuskan7082 from './Ayan & Muskan propasal/IMG_7082.JPG.jpeg';
-import ayanMuskan7083 from './Ayan & Muskan propasal/IMG_7083.JPG.jpeg';
-import ayanMuskan7084 from './Ayan & Muskan propasal/IMG_7084.JPG.jpeg';
-import ayanMuskan7085 from './Ayan & Muskan propasal/IMG_7085.JPG.jpeg';
-import ayanMuskan7086 from './Ayan & Muskan propasal/IMG_7086.JPG.jpeg';
-import ayanMuskan7087 from './Ayan & Muskan propasal/IMG_7087.JPG.jpeg';
-import ayanMuskan7088 from './Ayan & Muskan propasal/IMG_7088.JPG.jpeg';
+// Praful & Namrata
+const prafulNamrataCover = 'Praful & Namrata/IMG_7439.JPG.jpeg';
+const prafulNamrata7425 = 'Praful & Namrata/IMG_7425.JPG.jpeg';
+const prafulNamrata7426 = 'Praful & Namrata/IMG_7426.JPG.jpeg';
+const prafulNamrata7427 = 'Praful & Namrata/IMG_7427.JPG.jpeg';
+const prafulNamrata7428 = 'Praful & Namrata/IMG_7428.JPG.jpeg';
+const prafulNamrata7429 = 'Praful & Namrata/IMG_7429.JPG.jpeg';
+const prafulNamrata7430 = 'Praful & Namrata/IMG_7430.JPG.jpeg';
+const prafulNamrata7431 = 'Praful & Namrata/IMG_7431.JPG.jpeg';
+const prafulNamrata7432 = 'Praful & Namrata/IMG_7432.JPG.jpeg';
+const prafulNamrata7434 = 'Praful & Namrata/IMG_7434.JPG.jpeg';
+const prafulNamrata7435 = 'Praful & Namrata/IMG_7435.JPG.jpeg';
+const prafulNamrata7436 = 'Praful & Namrata/IMG_7436.JPG.jpeg';
+const prafulNamrata7437 = 'Praful & Namrata/IMG_7437.JPG.jpeg';
+const prafulNamrata7440 = 'Praful & Namrata/IMG_7440.JPG.jpeg';
+const prafulNamrata7441 = 'Praful & Namrata/IMG_7441.JPG.jpeg';
+const prafulNamrata7442 = 'Praful & Namrata/IMG_7442.JPG.jpeg';
 
-import manasShreya6829 from './Manas & Shreya/IMG_6829.JPG.jpeg';
-import manasShreya6830 from './Manas & Shreya/IMG_6830.JPG.jpeg';
-import manasShreya6831 from './Manas & Shreya/IMG_6831.JPG.jpeg';
-import manasShreya6832 from './Manas & Shreya/IMG_6832.JPG.jpeg';
-import manasShreya6833 from './Manas & Shreya/IMG_6833.JPG.jpeg';
-import manasShreya6834 from './Manas & Shreya/IMG_6834.JPG.jpeg';
-import manasShreya6835 from './Manas & Shreya/IMG_6835.JPG.jpeg';
-import manasShreya6836 from './Manas & Shreya/IMG_6836.JPG.jpeg';
-import manasShreya6837 from './Manas & Shreya/IMG_6837.JPG.jpeg';
-import manasShreya6838 from './Manas & Shreya/IMG_6838.JPG.jpeg';
-import manasShreya6839 from './Manas & Shreya/IMG_6839.JPG.jpeg';
-import manasShreya6840 from './Manas & Shreya/IMG_6840.JPG.jpeg';
+// Ayan & Muskan
+const ayanMuskan7076 = 'Ayan & Muskan propasal/IMG_7076.JPG.jpeg';
+const ayanMuskan7077 = 'Ayan & Muskan propasal/IMG_7077.JPG.jpeg';
+const ayanMuskan7078 = 'Ayan & Muskan propasal/IMG_7078.JPG.jpeg';
+const ayanMuskan7079 = 'Ayan & Muskan propasal/IMG_7079.JPG.jpeg';
+const ayanMuskan7080 = 'Ayan & Muskan propasal/IMG_7080.JPG.jpeg';
+const ayanMuskan7081 = 'Ayan & Muskan propasal/IMG_7081.JPG.jpeg';
+const ayanMuskan7082 = 'Ayan & Muskan propasal/IMG_7082.JPG.jpeg';
+const ayanMuskan7083 = 'Ayan & Muskan propasal/IMG_7083.JPG.jpeg';
+const ayanMuskan7084 = 'Ayan & Muskan propasal/IMG_7084.JPG.jpeg';
+const ayanMuskan7085 = 'Ayan & Muskan propasal/IMG_7085.JPG.jpeg';
+const ayanMuskan7086 = 'Ayan & Muskan propasal/IMG_7086.JPG.jpeg';
+const ayanMuskan7087 = 'Ayan & Muskan propasal/IMG_7087.JPG.jpeg';
+const ayanMuskan7088 = 'Ayan & Muskan propasal/IMG_7088.JPG.jpeg';
 
-import somitManila1 from './somit & manila/1.png';
-import somitManila2 from './somit & manila/2.png';
-import somitManila3 from './somit & manila/3.png';
-import somitManila4 from './somit & manila/4.png';
-import somitManila5 from './somit & manila/5.png';
-import somitManila6 from './somit & manila/6.png';
-import somitManila7 from './somit & manila/7.png';
-import somitManila8 from './somit & manila/8.png';
-import somitManila9 from './somit & manila/9.png';
-import somitManila13 from './somit & manila/13.png';
-import somitManila14 from './somit & manila/14.png';
-import somitManila15 from './somit & manila/15.png';
-import somitManila16 from './somit & manila/16.png';
-import somitManila17 from './somit & manila/17.png';
-import somitManila18 from './somit & manila/18.png';
-import somitManila19 from './somit & manila/19.png';
-import somitManila20 from './somit & manila/20.png';
-import somitManila21 from './somit & manila/21.png';
-import somitManila30 from './somit & manila/30.png';
-import somitManila31 from './somit & manila/31.png';
-import somitManila32 from './somit & manila/32.png';
-import somitManila42 from './somit & manila/42.png';
-import somitManila44 from './somit & manila/44.png';
-import somitManila45 from './somit & manila/45.png';
-import somitManila46 from './somit & manila/46.png';
-import somitManila47 from './somit & manila/47.png';
-import somitManilaLodhi from './somit & manila/MANILA LODHI GARDEN 22  (1 of 1).jpg';
-import photographyWorldsLogo from './logo/image.png';
+// Manas & Shreya
+const manasShreya6829 = 'Manas & Shreya/IMG_6829.JPG.jpeg';
+const manasShreya6830 = 'Manas & Shreya/IMG_6830.JPG.jpeg';
+const manasShreya6831 = 'Manas & Shreya/IMG_6831.JPG.jpeg';
+const manasShreya6832 = 'Manas & Shreya/IMG_6832.JPG.jpeg';
+const manasShreya6833 = 'Manas & Shreya/IMG_6833.JPG.jpeg';
+const manasShreya6834 = 'Manas & Shreya/IMG_6834.JPG.jpeg';
+const manasShreya6835 = 'Manas & Shreya/IMG_6835.JPG.jpeg';
+const manasShreya6836 = 'Manas & Shreya/IMG_6836.JPG.jpeg';
+const manasShreya6837 = 'Manas & Shreya/IMG_6837.JPG.jpeg';
+const manasShreya6838 = 'Manas & Shreya/IMG_6838.JPG.jpeg';
+const manasShreya6839 = 'Manas & Shreya/IMG_6839.JPG.jpeg';
+const manasShreya6840 = 'Manas & Shreya/IMG_6840.JPG.jpeg';
+
+// Somit & Manila
+const somitManila1 = 'somit & manila/1.png';
+const somitManila2 = 'somit & manila/2.png';
+const somitManila3 = 'somit & manila/3.png';
+const somitManila4 = 'somit & manila/4.png';
+const somitManila5 = 'somit & manila/5.png';
+const somitManila6 = 'somit & manila/6.png';
+const somitManila7 = 'somit & manila/7.png';
+const somitManila8 = 'somit & manila/8.png';
+const somitManila9 = 'somit & manila/9.png';
+const somitManila13 = 'somit & manila/13.png';
+const somitManila14 = 'somit & manila/14.png';
+const somitManila15 = 'somit & manila/15.png';
+const somitManila16 = 'somit & manila/16.png';
+const somitManila17 = 'somit & manila/17.png';
+const somitManila18 = 'somit & manila/18.png';
+const somitManila19 = 'somit & manila/19.png';
+const somitManila20 = 'somit & manila/20.png';
+const somitManila21 = 'somit & manila/21.png';
+const somitManila30 = 'somit & manila/30.png';
+const somitManila31 = 'somit & manila/31.png';
+const somitManila32 = 'somit & manila/32.png';
+const somitManila42 = 'somit & manila/42.png';
+const somitManila44 = 'somit & manila/44.png';
+const somitManila45 = 'somit & manila/45.png';
+const somitManila46 = 'somit & manila/46.png';
+const somitManila47 = 'somit & manila/47.png';
+const somitManilaLodhi = 'somit & manila/MANILA LODHI GARDEN 22  (1 of 1).jpg';
+
+// Logo
+const photographyWorldsLogo = 'logo/image.png';
 
 export const photographerProfile: PhotographerProfile = {
   name: "PhotographyWorlds",

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Instagram, Youtube, Facebook, Send } from 'lucide-react';
 import { photographerProfile } from '../galleryData';
+import OptimizedImage from './OptimizedImage';
 
 export default function Footer() {
   const [subscribed, setSubscribed] = useState(false);
@@ -128,10 +129,13 @@ export default function Footer() {
         {/* Column 2: Central Logo Display */}
         <div className="md:col-span-4 flex justify-center">
           <div className="relative w-64 h-[380px] overflow-hidden border border-brand-charcoal/10 bg-brand-ivory group shadow-md flex items-center justify-center">
-            <img
+            <OptimizedImage
               src={photographerProfile.portraitUrl}
               alt="PhotographyWorlds Studio Logo"
-              className="w-full h-full object-contain p-10 transition-transform duration-[2s] ease-out group-hover:scale-105"
+              objectFit="contain"
+              className="p-10 transition-transform duration-[2s] ease-out group-hover:scale-105"
+              sizes="256px"
+              wrapperClassName="w-full h-full !bg-transparent"
             />
             <div className="absolute bottom-4 left-0 right-0 text-center">
               <span className="text-[9px] uppercase tracking-[0.4em] text-brand-charcoal/40 font-light">
@@ -185,10 +189,19 @@ export default function Footer() {
       </div>
 
       {/* Copyright Bottom */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-brand-charcoal/5 text-center">
-        <p className="text-[10px] tracking-[0.3em] uppercase text-brand-charcoal/40 font-light">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-brand-charcoal/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="text-[10px] tracking-[0.3em] uppercase text-brand-charcoal/40 font-light text-center sm:text-left">
           © PhotographyWorlds {new Date().getFullYear()} - All Rights Reserved
         </p>
+        
+        {/* Subtle, elegant admin access monogram/logo in the rightest corner */}
+        <Link
+          to="/admin/login"
+          className="flex items-center justify-center w-8 h-8 rounded-full border border-brand-gold/25 hover:border-brand-gold text-brand-gold/55 hover:text-brand-gold bg-transparent transition-all duration-500 hover:scale-105 shadow-sm"
+          title="Concierge Portal"
+        >
+          <span className="font-serif text-[10px] tracking-normal font-light block leading-none pt-0.5">PW</span>
+        </Link>
       </div>
     </footer>
   );

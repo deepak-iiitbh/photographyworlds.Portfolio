@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 
 interface ImageSequenceHeroProps {
@@ -17,6 +17,9 @@ const sortedImagePaths = Object.keys(imageModules)
       ? (mod as { default: string }).default
       : (mod as string);
   });
+
+/** Number of frames to load before starting playback (progressive loading) */
+const INITIAL_FRAMES_TO_LOAD = 12;
 
 export default function ImageSequenceHero({ containerRef }: ImageSequenceHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -38,7 +41,7 @@ export default function ImageSequenceHero({ containerRef }: ImageSequenceHeroPro
     restDelta: 0.0005,
   });
 
-  // Preload all images on mount
+  // Preload images progressively — load first batch eagerly, rest in background
   useEffect(() => {
     let isMounted = true;
     const loadedImages: HTMLImageElement[] = [];
@@ -49,35 +52,63 @@ export default function ImageSequenceHero({ containerRef }: ImageSequenceHeroPro
       return;
     }
 
-    sortedImagePaths.forEach((path, index) => {
+    const totalFrames = sortedImagePaths.length;
+
+    const onFrameLoaded = () => {
+      if (!isMounted) return;
+      count++;
+      setLoadedCount(count);
+
+      // Start playback after initial batch is loaded (progressive)
+      if (count >= Math.min(INITIAL_FRAMES_TO_LOAD, totalFrames) && !isLoaded) {
+        imagesRef.current = loadedImages;
+        setIsLoaded(true);
+      }
+
+      // Update reference when all frames are loaded
+      if (count === totalFrames) {
+        imagesRef.current = loadedImages;
+      }
+    };
+
+    const loadFrame = (index: number) => {
       const img = new Image();
-      img.src = path;
-      img.onload = () => {
-        if (!isMounted) return;
-        count++;
-        setLoadedCount(count);
-        if (count === sortedImagePaths.length) {
-          imagesRef.current = loadedImages;
-          setIsLoaded(true);
-        }
-      };
+      img.src = sortedImagePaths[index];
+      // Use createImageBitmap for off-main-thread decoding when available
+      img.decoding = 'async';
+      img.onload = onFrameLoaded;
       img.onerror = () => {
-        console.error(`Failed to load image frame at: ${path}`);
-        if (!isMounted) return;
-        count++;
-        setLoadedCount(count);
-        if (count === sortedImagePaths.length) {
-          imagesRef.current = loadedImages;
-          setIsLoaded(true);
-        }
+        console.error(`Failed to load image frame at: ${sortedImagePaths[index]}`);
+        onFrameLoaded();
       };
       loadedImages[index] = img;
-    });
+    };
+
+    // Load initial batch immediately
+    const initialBatch = Math.min(INITIAL_FRAMES_TO_LOAD, totalFrames);
+    for (let i = 0; i < initialBatch; i++) {
+      loadFrame(i);
+    }
+
+    // Load remaining frames in background with slight delay to not block initial render
+    if (totalFrames > initialBatch) {
+      const loadRemaining = () => {
+        for (let i = initialBatch; i < totalFrames; i++) {
+          loadFrame(i);
+        }
+      };
+      // Use requestIdleCallback if available, otherwise setTimeout
+      if ('requestIdleCallback' in window) {
+        (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(loadRemaining);
+      } else {
+        setTimeout(loadRemaining, 100);
+      }
+    }
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Set up rendering loop on the canvas
   useEffect(() => {
@@ -113,7 +144,8 @@ export default function ImageSequenceHero({ containerRef }: ImageSequenceHeroPro
     };
 
     const handleResize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      // Cap DPR at 2x to avoid oversized canvas on high-density displays
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
@@ -189,12 +221,12 @@ export default function ImageSequenceHero({ containerRef }: ImageSequenceHeroPro
             <div className="h-[2px] w-48 bg-brand-beige/20 overflow-hidden relative">
               <motion.div
                 className="absolute top-0 bottom-0 left-0 bg-brand-gold"
-                style={{ width: `${(loadedCount / Math.max(1, sortedImagePaths.length)) * 100}%` }}
+                style={{ width: `${(loadedCount / Math.max(1, Math.min(INITIAL_FRAMES_TO_LOAD, sortedImagePaths.length))) * 100}%` }}
                 transition={{ ease: 'easeOut', duration: 0.1 }}
               />
             </div>
             <div className="text-brand-beige/60 text-[9px] uppercase tracking-[0.2em] font-mono">
-              Preloading cinematic sequence — {Math.round((loadedCount / Math.max(1, sortedImagePaths.length)) * 100)}%
+              Preloading cinematic sequence — {Math.round((loadedCount / Math.max(1, Math.min(INITIAL_FRAMES_TO_LOAD, sortedImagePaths.length))) * 100)}%
             </div>
           </div>
         </div>

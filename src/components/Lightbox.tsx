@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ImageItem } from '../types';
+import OptimizedImage from './OptimizedImage';
 
 interface LightboxProps {
   images: ImageItem[];
@@ -82,17 +83,24 @@ export default function Lightbox({
           {/* Active Image container with smooth exit/entrance */}
           <div className="relative max-w-5xl max-h-[75vh] flex items-center justify-center overflow-hidden mx-auto">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={currentImage.id}
-                src={currentImage.src}
-                alt={currentImage.alt}
-                referrerPolicy="no-referrer"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.02 }}
                 transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="max-w-full max-h-[75vh] object-contain shadow-2xl pointer-events-none"
-              />
+                className="max-w-full max-h-[75vh]"
+              >
+                <OptimizedImage
+                  src={currentImage.src}
+                  alt={currentImage.alt}
+                  priority={true}
+                  sizes="(max-width: 768px) 100vw, 80vw"
+                  objectFit="contain"
+                  className="max-w-full max-h-[75vh] shadow-2xl pointer-events-none"
+                  referrerPolicy="no-referrer"
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 

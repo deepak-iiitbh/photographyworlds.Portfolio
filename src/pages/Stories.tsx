@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Clock, ArrowRight, X, Sparkles, HelpCircle, BookOpen } from 'lucide-react';
 import { blogPosts } from '../galleryData';
 import { BlogPost } from '../types';
+import OptimizedImage from '../components/OptimizedImage';
 
 export default function Stories() {
   const [activePost, setActivePost] = useState<BlogPost | null>(null);
@@ -23,24 +24,36 @@ export default function Stories() {
     <div className="bg-brand-beige min-h-screen pb-32 overflow-x-hidden">
       
       {/* 1. STORIES BANNER (Screenshot 6 Style!) */}
-      <section className="relative h-[45vh] w-full flex items-center justify-center bg-brand-charcoal overflow-hidden">
+      <section className="relative h-screen w-full flex items-center justify-center bg-brand-charcoal overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1544078751-58fed2b84d57?auto=format&fit=crop&w=1600&q=80"
-            alt="Beautiful indian couple sunset"
+          <OptimizedImage
+            src="Manas & Shreya/IMG_6836.JPG.jpeg"
+            alt="PhotographyWorlds Stories Editorial Cover"
+            priority={true}
+            sizes="100vw"
+            aspectRatio="none"
+            objectPosition="center 45%"
+            className="opacity-75 scale-105 transition-transform duration-[10s] ease-out"
+            wrapperClassName="w-full h-full"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/60 via-transparent to-brand-beige" />
+          <div className="absolute inset-0 bg-brand-charcoal/40 z-[2]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/70 via-brand-charcoal/20 to-brand-beige z-[3]" />
         </div>
 
         <div className="relative text-center z-10 max-w-4xl px-6 pt-16">
-          <span className="text-[10px] tracking-[0.4em] uppercase text-brand-gold font-medium block mb-3">
+          <span className="text-[10px] tracking-[0.4em] uppercase text-brand-gold font-medium block mb-3 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
             Preparing for celebration of a lifetime
           </span>
-          <h1 className="font-serif text-5xl md:text-8xl font-light tracking-[0.15em] text-brand-ivory uppercase leading-none">
+          <h1 className="font-serif text-5xl md:text-8xl font-light tracking-[0.15em] text-brand-ivory uppercase leading-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]">
             Stories
           </h1>
+        </div>
+
+        {/* Minimalist scroll down indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce">
+          <span className="text-[8px] tracking-[0.4em] uppercase text-brand-charcoal/60 font-light">Scroll</span>
+          <div className="w-[1px] h-8 bg-brand-charcoal/40" />
         </div>
       </section>
 
@@ -68,11 +81,12 @@ export default function Stories() {
             >
               {/* Photo top */}
               <div className="relative aspect-[16/10] overflow-hidden bg-brand-charcoal/5">
-                <img
+                <OptimizedImage
                   src={post.image}
                   alt={post.title}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="transition-transform duration-[1.8s] ease-out group-hover:scale-103"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-[1.8s] ease-out group-hover:scale-103"
                 />
                 <span className="absolute top-4 left-4 bg-brand-beige text-brand-charcoal text-[8px] uppercase tracking-[0.25em] px-3.5 py-1 font-medium border border-brand-charcoal/5">
                   {post.category}
@@ -159,11 +173,13 @@ export default function Stories() {
 
                 {/* Cover Photo */}
                 <div className="h-64 md:h-80 overflow-hidden mb-8 border border-brand-charcoal/10 shadow-sm bg-brand-charcoal/10">
-                  <img
+                  <OptimizedImage
                     src={activePost.image}
                     alt={activePost.title}
+                    priority={true}
+                    sizes="(max-width: 672px) 100vw, 672px"
+                    className=""
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
                   />
                 </div>
 

@@ -3,9 +3,14 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, Sparkles, Send, CheckCircle } from 'lucide-react';
 import { photographerProfile } from '../galleryData';
+import { db } from '../firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,13 +28,31 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate luxury API submission
-    setSubmitted(true);
-    setTimeout(() => {
-      // scroll to top or reset form
-    }, 400);
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      await addDoc(collection(db, 'inquiries'), {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        eventType: formData.eventType,
+        eventDate: formData.eventDate,
+        location: formData.location,
+        message: formData.message,
+        guestCount: formData.guestCount ? parseInt(formData.guestCount, 10) : null,
+        source: formData.source,
+        createdAt: serverTimestamp()
+      });
+      setSubmitted(true);
+    } catch (err: any) {
+      console.error('Error submitting form to Firebase:', err);
+      setError('An error occurred while sending your request. Please try again or reach out to us directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -45,6 +68,7 @@ export default function Contact() {
       source: 'Instagram'
     });
     setSubmitted(false);
+    setError(null);
   };
 
   return (
@@ -370,13 +394,21 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Error Message */}
+                  {error && (
+                    <div className="text-red-600 bg-red-50/50 border border-red-200/50 p-4 text-xs font-light tracking-wide">
+                      {error}
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="bg-brand-charcoal hover:bg-brand-dark-gray text-brand-ivory text-xs uppercase tracking-[0.3em] px-8 py-4.5 w-full md:w-auto font-medium transition-colors duration-300 flex items-center justify-center gap-2.5 group cursor-pointer shadow-md rounded-none"
+                    disabled={isSubmitting}
+                    className="bg-brand-charcoal hover:bg-brand-dark-gray disabled:bg-brand-charcoal/50 text-brand-ivory text-xs uppercase tracking-[0.3em] px-8 py-4.5 w-full md:w-auto font-medium transition-colors duration-300 flex items-center justify-center gap-2.5 group cursor-pointer shadow-md rounded-none disabled:cursor-not-allowed"
                   >
-                    Submit Booking Form
-                    <Send size={12} className="transform group-hover:translate-x-1 transition-transform" />
+                    {isSubmitting ? 'Submitting...' : 'Submit Booking Form'}
+                    {!isSubmitting && <Send size={12} className="transform group-hover:translate-x-1 transition-transform" />}
                   </button>
                 </motion.form>
               ) : (

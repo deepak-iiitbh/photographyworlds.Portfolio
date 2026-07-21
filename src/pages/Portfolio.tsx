@@ -1,42 +1,72 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Sparkles, ArrowRight, MapPin, Calendar } from 'lucide-react';
+import { ArrowRight, MapPin, Calendar } from 'lucide-react';
 import { galleryStories } from '../galleryData';
+import OptimizedImage from '../components/OptimizedImage';
+import { db } from '../firebase';
+import { collection, query, where, getDocs } from 'firebase/firestore';
 
 export default function Portfolio() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'highlights' | 'full'>('full');
+  const [dynamicGalleries, setDynamicGalleries] = useState<any[]>([]);
 
-  // We have 6 galleries: 
-  // Highlights can represent our top 3, while full represents all 6
+  useEffect(() => {
+    const fetchDynamic = async () => {
+      try {
+        const q = query(collection(db, 'galleries'), where('published', '==', true));
+        const snap = await getDocs(q);
+        const list = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        // Client-side sort by createdAt timestamp (newest first)
+        list.sort((a: any, b: any) => {
+          const timeA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : new Date(a.date || 0).getTime();
+          const timeB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : new Date(b.date || 0).getTime();
+          return timeB - timeA;
+        });
+        setDynamicGalleries(list);
+      } catch (err) {
+        console.error('Error fetching dynamic galleries for portfolio view:', err);
+      }
+    };
+    fetchDynamic();
+  }, []);
+
+  const allGalleries = [...dynamicGalleries, ...galleryStories];
+
   const displayedGalleries = activeTab === 'highlights' 
-    ? galleryStories.slice(0, 3) 
-    : galleryStories;
+    ? allGalleries.slice(0, 3) 
+    : allGalleries;
 
   return (
     <div className="bg-brand-beige min-h-screen pb-24 overflow-x-hidden">
       
       {/* 1. MAJESTIC PORTFOLIO HEADER (Matching Screenshot 10 exactly!) */}
-      <section className="relative h-[65vh] w-full flex items-center justify-center bg-brand-charcoal overflow-hidden">
+      <section className="relative h-screen w-full flex items-center justify-center bg-brand-charcoal overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1519225495810-7512c696505a?auto=format&fit=crop&w=1600&q=80"
-            alt="Versailles Hall of Mirrors styled Palace Venue"
+          <OptimizedImage
+            src="frontpage/IMG_0772.JPG.jpeg"
+            alt="PhotographyWorlds Signature Bridal Portrait"
+            priority={true}
+            sizes="100vw"
+            aspectRatio="none"
+            objectPosition="center 35%"
+            className="opacity-75 scale-105 transition-transform duration-[10s] ease-out"
+            wrapperClassName="w-full h-full"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-45 scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/65 via-transparent to-brand-beige" />
+          <div className="absolute inset-0 bg-brand-charcoal/40 z-[2]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/70 via-brand-charcoal/20 to-brand-beige z-[3]" />
         </div>
 
         <div className="relative text-center z-10 max-w-4xl px-6 pt-16">
-          <span className="text-[10px] tracking-[0.4em] uppercase text-brand-gold font-medium block mb-3">
+          <span className="text-[10px] tracking-[0.4em] uppercase text-brand-gold font-medium block mb-3 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
             Our Signature Work
           </span>
-          <h1 className="font-serif text-6xl md:text-9xl font-light tracking-[0.1em] text-brand-ivory uppercase leading-none select-none">
+          <h1 className="font-serif text-6xl md:text-9xl font-light tracking-[0.1em] text-brand-ivory uppercase leading-none select-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.4)]">
             Portfolio
           </h1>
-          <p className="text-brand-gold font-serif italic text-sm md:text-lg mt-6 tracking-wide select-none max-w-xl mx-auto leading-relaxed">
+          <p className="text-brand-gold font-serif italic text-sm md:text-lg mt-6 tracking-wide select-none max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
             &ldquo;Every Love Story Is Unique. We Make It Timeless.&rdquo;
           </p>
 
@@ -63,6 +93,12 @@ export default function Portfolio() {
               Full Galleries
             </button>
           </div>
+        </div>
+
+        {/* Minimalist scroll down indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce">
+          <span className="text-[8px] tracking-[0.4em] uppercase text-brand-charcoal/60 font-light">Scroll</span>
+          <div className="w-[1px] h-8 bg-brand-charcoal/40" />
         </div>
       </section>
 
@@ -92,17 +128,20 @@ export default function Portfolio() {
               >
                 {/* Image Wrap */}
                 <div className="relative aspect-[3/4] overflow-hidden bg-brand-charcoal/10">
-                  <img
+                  <OptimizedImage
                     src={gallery.coverImage}
                     alt={gallery.title}
+                    priority={index < 3}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    aspectRatio="3/4"
+                    className="transition-transform duration-[1.8s] ease-out group-hover:scale-105"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-[1.8s] ease-out group-hover:scale-105"
                   />
                   {/* Subtle gradient overlay to read text perfectly */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/70 via-transparent to-brand-charcoal/20 opacity-90 group-hover:from-brand-charcoal/80 transition-colors duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/70 via-transparent to-brand-charcoal/20 opacity-90 group-hover:from-brand-charcoal/80 transition-colors duration-500 z-[2]" />
                   
                   {/* Large Overlapping Serif Couple name inside the card (exactly like the reference style!) */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 text-brand-ivory">
+                  <div className="absolute inset-0 flex flex-col justify-end p-8 text-brand-ivory z-[3]">
                     <span className="text-[10px] tracking-[0.25em] uppercase text-brand-gold font-medium mb-1 flex items-center gap-1">
                       <MapPin size={10} />
                       {gallery.location}

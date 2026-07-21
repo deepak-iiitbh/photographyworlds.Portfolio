@@ -10,8 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
  * Initialises Lenis butter-smooth scrolling wired into GSAP's ticker
  * so that GSAP ScrollTrigger stays perfectly in sync.
  */
-export function useSmoothScroll() {
+export function useSmoothScroll(enabled = true) {
   useEffect(() => {
+    if (!enabled) return;
+
     const lenis = new Lenis({
       duration: 1.2,          // scroll animation duration (seconds)
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo ease-out
@@ -27,18 +29,17 @@ export function useSmoothScroll() {
     lenis.on('scroll', ScrollTrigger.update);
 
     // Drive Lenis via GSAP's RAF ticker for perfect sync
-    gsap.ticker.add((time) => {
+    const rafCallback = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(rafCallback);
 
     // Disable GSAP's own lag smoothing — Lenis handles it
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.remove(rafCallback);
     };
-  }, []);
+  }, [enabled]);
 }

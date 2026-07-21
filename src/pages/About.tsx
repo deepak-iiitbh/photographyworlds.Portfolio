@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Sparkles, MapPin, Award, Heart, ShieldCheck, ArrowRight, Instagram } from 'lucide-react';
 import { photographerProfile } from '../galleryData';
 import { Link } from 'react-router-dom';
+import OptimizedImage from '../components/OptimizedImage';
 
 /* ─── Team Data ─────────────────────────────────────────────────────────────
    To replace a placeholder image:
@@ -26,7 +27,7 @@ const teamMembers: TeamMember[] = [
       "Jaspreet leads client communication, wedding planning coordination, and ensures every couple enjoys a smooth and personalized experience — from the very first inquiry to the final delivery.",
     instagram: "@photographyworldss",
     instagramUrl: "https://www.instagram.com/photographyworldss",
-    photoSrc: null,
+    photoSrc: "frontpage/jaspreet.PNG",
   },
   {
     name: "Sukhveer Singh",
@@ -44,7 +45,7 @@ const teamMembers: TeamMember[] = [
       "Abhishek leads cinematic filmmaking, visual storytelling, and creative direction. His mastery of post-production ensures every wedding film is both emotionally resonant and timelessly beautiful.",
     instagram: "@photographyworldss",
     instagramUrl: "https://www.instagram.com/photographyworldss",
-    photoSrc: null,
+    photoSrc: "frontpage/abhishek.PNG",
   },
   {
     name: "Puneet",
@@ -53,7 +54,7 @@ const teamMembers: TeamMember[] = [
       "Puneet focuses on cinematic wedding coverage and creative compositions, bringing unique perspectives and an eye for detail that transforms fleeting moments into unforgettable visual memories.",
     instagram: "@photographyworldss",
     instagramUrl: "https://www.instagram.com/photographyworldss",
-    photoSrc: null,
+    photoSrc: "frontpage/puneet.PNG",
   },
   {
     name: "Akash",
@@ -62,7 +63,7 @@ const teamMembers: TeamMember[] = [
       "Akash plays a pivotal role in both wedding film production and post-production. His deep expertise in videography, color grading, and cinematic editing ensures every film is polished to absolute perfection.",
     instagram: "@photographyworldss",
     instagramUrl: "https://www.instagram.com/photographyworldss",
-    photoSrc: null,
+    photoSrc: "frontpage/akash.PNG",
   },
   {
     name: "Vinay",
@@ -105,13 +106,15 @@ export default function About() {
       {/* 1. TOP HEADER BANNER */}
       <section className="relative h-[45vh] w-full flex items-center justify-center bg-brand-charcoal overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <OptimizedImage
             src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1600&q=80"
             alt="Intricate bridal lace details"
+            priority={true}
+            sizes="100vw"
+            className="opacity-35"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/60 via-transparent to-brand-beige" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/60 via-transparent to-brand-beige z-[2]" />
         </div>
 
         <div className="relative text-center z-10 max-w-4xl px-6 pt-16">
@@ -136,10 +139,12 @@ export default function About() {
               transition={{ duration: 1 }}
               className="relative w-full max-w-md aspect-[3/4.5] overflow-hidden shadow-2xl border border-brand-charcoal/15 bg-brand-charcoal/10"
             >
-              <img
+              <OptimizedImage
                 src={photographerProfile.portraitUrl}
                 alt={photographerProfile.name}
-                className="w-full h-full object-contain p-10 bg-brand-ivory"
+                objectFit="contain"
+                className="p-10 bg-brand-ivory"
+                sizes="448px"
               />
               <div className="absolute inset-0 border-[10px] border-brand-beige/10 pointer-events-none" />
             </motion.div>
@@ -319,10 +324,15 @@ export default function About() {
                   <div className="relative w-full aspect-[4/5] overflow-hidden bg-brand-charcoal/8 border border-brand-charcoal/10 shadow-xl group">
                     {member.photoSrc ? (
                       /* ─── REAL PHOTO (swap null → import) ─── */
-                      <img
+                      <OptimizedImage
                         src={member.photoSrc}
                         alt={member.name}
-                        className="w-full h-full object-cover object-top transition-transform duration-[2s] ease-out group-hover:scale-105"
+                        aspectRatio="4/5"
+                        wrapperClassName="w-full h-full"
+                        objectFit="cover"
+                        objectPosition="top"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="transition-transform duration-[2s] ease-out group-hover:scale-105"
                       />
                     ) : (
                       /* ─── ELEGANT PLACEHOLDER ─── */

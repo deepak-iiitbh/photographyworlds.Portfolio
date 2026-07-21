@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin, Instagram, Sparkles } from 'lucide-react';
 import { galleryStories, blogPosts, photographerProfile } from '../galleryData';
-import ImageSequenceHero from '../components/ImageSequenceHero';
+import OptimizedImage from '../components/OptimizedImage';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -24,69 +24,60 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       
-      {/* 1. CINEMATIC HERO SECTION */}
+      {/* 1. MINIMALIST MONOCHROME HERO SECTION */}
       <section id="hero" ref={heroRef} className="relative h-screen w-full overflow-hidden bg-brand-charcoal">
-        {/* Full-Screen Background Image Sequence */}
-        <ImageSequenceHero containerRef={heroRef} />
+        {/* Full-Screen Grayscale Cover Image */}
+        <div className="absolute inset-0 w-full h-full select-none pointer-events-none z-[1]">
+          <OptimizedImage
+            src="frontpage/IMG_0834.JPG.jpeg"
+            alt="PhotographyWorlds Hero - Front Cover"
+            priority={true}
+            sizes="100vw"
+            className="w-full h-full object-cover filter grayscale contrast-[1.12] brightness-[0.6]"
+            wrapperClassName="w-full h-full"
+            objectPosition="center 30%"
+          />
+        </div>
 
-        {/* Soft Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-brand-charcoal/40" />
+        {/* Soft Dark Overlay Vignette */}
+        <div className="absolute inset-0 bg-brand-charcoal/20 z-[2]" />
 
-        {/* Hero Content */}
-        <div className="absolute inset-0 flex flex-col justify-center px-6 md:px-12 max-w-7xl mx-auto z-10">
-          <div className="max-w-2xl pt-20">
-            {/* Small Premium Tag */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="flex items-center gap-2 mb-4"
-            >
-              <span className="w-8 h-[1px] bg-brand-gold" />
-              <span className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-brand-gold font-medium">
-                Luxury Wedding Photography
-              </span>
-            </motion.div>
-
-            {/* Timeless Heading */}
+        {/* Oaks Inspired Centered Typography Content */}
+        <div className="absolute inset-0 flex flex-col justify-center items-center px-6 md:px-12 max-w-7xl mx-auto z-10 text-center">
+          <div className="max-w-4xl pt-16">
+            {/* Timeless Heading in Oaks Style */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 35 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 1 }}
-              className="font-serif text-5xl md:text-7xl lg:text-8xl font-light text-brand-ivory tracking-[0.02em] leading-[1.05] mb-6"
+              transition={{ delay: 0.4, duration: 1.2 }}
+              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-brand-ivory tracking-[0.1em] leading-[1.25] uppercase"
             >
-              Capturing Stories <br />
-              <span className="italic font-light text-brand-beige">That Feel Timeless</span>
+              For the ones <br />
+              who dare <br />
+              <span className="block text-[10px] md:text-[11px] tracking-[0.3em] font-sans font-medium text-brand-gold my-5 md:my-7">
+                Wedding Photography & Films — Worldwide
+              </span>
+              to love boldly
             </motion.h1>
 
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="text-xs md:text-sm tracking-widest text-brand-beige/80 uppercase font-light leading-relaxed mb-10 max-w-lg"
-            >
-              Bespoke multi-day South Asian and destination wedding storytelling captured in an elegant, cinematic, and high-fashion editorial style.
-            </motion.p>
-
-            {/* Buttons */}
+            {/* Minimalist Centered Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 0.8 }}
-              className="flex flex-wrap gap-5"
+              transition={{ delay: 0.8, duration: 1.0 }}
+              className="flex justify-center items-center gap-5 pt-8"
             >
               <Link
                 to="/portfolio"
-                className="bg-brand-gold hover:bg-brand-gold-hover text-brand-charcoal px-8 py-4 text-xs uppercase tracking-[0.25em] font-medium transition-colors duration-300 rounded-none shadow-lg"
+                className="border border-brand-ivory/80 hover:bg-brand-ivory hover:text-brand-charcoal text-brand-ivory px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-medium transition-all duration-500 backdrop-blur-sm"
               >
                 View Portfolio
               </Link>
               <Link
                 to="/contact"
-                className="border border-brand-beige/30 hover:border-brand-beige text-brand-ivory px-8 py-4 text-xs uppercase tracking-[0.25em] font-medium transition-all duration-300 backdrop-blur-sm"
+                className="border border-brand-ivory/80 hover:bg-brand-ivory hover:text-brand-charcoal text-brand-ivory px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-medium transition-all duration-500 backdrop-blur-sm"
               >
-                Get In Touch
+                Inquire
               </Link>
             </motion.div>
           </div>
@@ -155,14 +146,16 @@ export default function Home() {
                 onClick={() => navigate(`/gallery/${galleryStories[0].slug}`)}
                 className="relative h-[650px] overflow-hidden border border-brand-charcoal/5 bg-brand-charcoal/10 cursor-pointer group shadow-lg"
               >
-                <img
+                <OptimizedImage
                   src={galleryStories[0].coverImage}
                   alt={`${galleryStories[0].title} Cover`}
+                  priority={true}
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  className="transition-transform duration-[2s] ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 {/* Visual Cover Text Layer */}
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 md:p-12">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 md:p-12 z-[2]">
                   <span className="text-[10px] tracking-[0.3em] uppercase text-brand-gold mb-2 font-medium">
                     {galleryStories[0].location}
                   </span>
@@ -186,14 +179,16 @@ export default function Home() {
                   onClick={() => navigate(`/gallery/${galleryStories[1].slug}`)}
                   className="relative h-[480px] overflow-hidden border border-brand-charcoal/5 bg-brand-charcoal/10 cursor-pointer group shadow-lg"
                 >
-                  <img
+                  <OptimizedImage
                     src={galleryStories[1].coverImage}
                     alt={`${galleryStories[1].title} Cover`}
+                    priority={true}
+                    sizes="(max-width: 768px) 100vw, 42vw"
+                    className="transition-transform duration-[2s] ease-out group-hover:scale-105"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
                   />
                   {/* Visual Cover Text Layer */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8">
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 z-[2]">
                     <span className="text-[10px] tracking-[0.3em] uppercase text-brand-gold mb-2 font-medium">
                       {galleryStories[1].location}
                     </span>
@@ -227,13 +222,14 @@ export default function Home() {
                 onClick={() => navigate(`/gallery/${galleryStories[4].slug}`)}
                 className="relative h-[480px] overflow-hidden border border-brand-charcoal/5 bg-brand-charcoal/10 cursor-pointer group shadow-lg"
               >
-                <img
+                <OptimizedImage
                   src={galleryStories[4].coverImage}
                   alt={`${galleryStories[4].title} Cover`}
-                  className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                  className="transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 {/* Visual Cover Text Layer */}
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 z-[2]">
                   <span className="text-[10px] tracking-[0.3em] uppercase text-brand-gold mb-2 font-medium">
                     {galleryStories[4].location}
                   </span>
@@ -256,14 +252,15 @@ export default function Home() {
                 onClick={() => navigate(`/gallery/${galleryStories[2].slug}`)}
                 className="relative h-[650px] overflow-hidden border border-brand-charcoal/5 bg-brand-charcoal/10 cursor-pointer group shadow-lg"
               >
-                <img
+                <OptimizedImage
                   src={galleryStories[2].coverImage}
                   alt={`${galleryStories[2].title} Cover`}
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  className="transition-transform duration-[2s] ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 {/* Visual Cover Text Layer */}
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 md:p-12">
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-brand-charcoal/10 to-transparent flex flex-col justify-end p-8 md:p-12 z-[2]">
                   <span className="text-[10px] tracking-[0.3em] uppercase text-brand-gold mb-2 font-medium">
                     {galleryStories[2].location}
                   </span>
@@ -297,15 +294,17 @@ export default function Home() {
           {/* Portrait Image (Staggered Border) */}
           <div className="md:col-span-5 relative flex justify-center">
             <div className="relative w-80 h-[480px] overflow-hidden shadow-xl border border-brand-charcoal/10">
-              <img
+              <OptimizedImage
                 src={photographerProfile.portraitUrl}
                 alt={photographerProfile.name}
-                className="w-full h-full object-contain p-8 bg-brand-ivory"
+                objectFit="contain"
+                className="p-8 bg-brand-ivory"
+                sizes="320px"
               />
-              <div className="absolute inset-0 border-[8px] border-brand-beige/20 pointer-events-none" />
+              <div className="absolute inset-0 border-[8px] border-brand-beige/20 pointer-events-none z-[2]" />
             </div>
             {/* Decal absolute quote */}
-            <div className="absolute -bottom-6 -right-6 md:right-0 bg-brand-gold text-brand-charcoal px-6 py-4 max-w-[220px] text-center shadow-lg">
+            <div className="absolute -bottom-6 -right-6 md:right-0 bg-brand-gold text-brand-charcoal px-6 py-4 max-w-[220px] text-center shadow-lg z-[3]">
               <span className="font-serif text-sm md:text-base font-light block leading-none">PhotographyWorlds</span>
               <span className="text-[8px] tracking-[0.3em] uppercase text-brand-charcoal/70 block mt-1">Est. 2019</span>
             </div>
@@ -390,13 +389,14 @@ export default function Home() {
               >
                 {/* Post image */}
                 <div className="h-64 overflow-hidden relative group">
-                  <img
+                  <OptimizedImage
                     src={post.image}
                     alt={post.title}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                   />
-                  <div className="absolute top-4 left-4 bg-brand-beige/95 px-3 py-1 text-[8px] uppercase tracking-[0.25em] text-brand-charcoal">
+                  <div className="absolute top-4 left-4 bg-brand-beige/95 px-3 py-1 text-[8px] uppercase tracking-[0.25em] text-brand-charcoal z-[2]">
                     {post.category}
                   </div>
                 </div>
@@ -453,14 +453,16 @@ export default function Home() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 px-1.5">
           {instagramFeed.map((ig) => (
             <div key={ig.id} className="relative aspect-square overflow-hidden group cursor-pointer border border-brand-charcoal/5 bg-brand-charcoal/10">
-              <img
+              <OptimizedImage
                 src={ig.src}
                 alt="Instagram wedding portrait"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 12.5vw"
+                aspectRatio="1/1"
+                className="transition-transform duration-700 ease-out group-hover:scale-105"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               {/* Overlap Darken */}
-              <div className="absolute inset-0 bg-brand-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <div className="absolute inset-0 bg-brand-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-[2]">
                 <Instagram size={18} className="text-brand-ivory" />
               </div>
             </div>
